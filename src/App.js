@@ -5,6 +5,7 @@ import MapIcon from "./assets/icons/map.png";
 import CameraIcon from "./assets/icons/camera.png";
 import ChatIcon from "./assets/icons/chat.png";
 import MyPageIcon from "./assets/icons/myPage.png";
+import CharacterIcon from "./assets/icons/character.PNG";
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
@@ -80,35 +81,31 @@ function HomeScreen() {
           <span className="header-date">{weatherInfo.dateLabel}</span>
         </div>
 
-        <div className="welcome-card">
-          <div className="welcome-texts">
-            <p className="welcome-main">
-              {user.name}님 반가워요.
-              <br />
-              {weatherInfo.laundryMessage}
-            </p>
-          </div>
+        <div className="header-row">
+          <p className="header-greeting">
+            {user.name}님 반가워요.
+            <br />
+            {weatherInfo.laundryMessage}
+          </p>
 
-          <div className="welcome-character">
-            {/* 뽀송이 캐릭터 아이콘 자리 - 나중에 이미지로 교체 */}
-            <div className="character-circle">🧺</div>
-          </div>
+          <img src={CharacterIcon} className="header-character" alt="" />
         </div>
 
         <div className="member-card">
           <div className="member-left">
-            <div className="member-avatar">😊</div>
-            <div>
+            <img src={CharacterIcon} className="member-profile" alt="회원 캐릭터" />
+            <div className="member-info">
               <div className="member-name">{user.name}</div>
-              <div className="member-desc">뽀송이 멤버십 구독중</div>
+              <div className="member-sub">뽀송이 멤버십 구독중</div>
             </div>
           </div>
+
           <div className="member-right">
-            <div className="member-label">지난 빨래 기록</div>
-            <div className="member-date">{weatherInfo.lastWashDate}</div>
+            <div className="last-label">지난 빨래 기록</div>
+            <div className="last-date">{weatherInfo.lastWashDate}</div>
           </div>
         </div>
-      </div>
+    </div>
 
       {/* 하단 회색 영역 */}
       <div className="home-content">
@@ -164,9 +161,7 @@ function CameraScreen() {
       <div className="camera-icon">📷</div>
       <div className="placeholder-title">카메라 화면</div>
       <p className="placeholder-text">
-        여기서 옷 사진을 촬영하고
-        <br />
-        AI 분석 결과를 보여주면 돼.
+        카메라
       </p>
     </div>
   );
@@ -178,7 +173,7 @@ function PlaceholderScreen({ title }) {
   return (
     <div className="placeholder-screen">
       <div className="placeholder-title">{title}</div>
-      <p className="placeholder-text">이 영역은 나중에 상세 기능을 넣으면 돼.</p>
+      <p className="placeholder-text">상세기능추가</p>
     </div>
   );
 }

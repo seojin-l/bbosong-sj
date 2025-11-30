@@ -31,16 +31,30 @@
 /* 상단 파란 영역 */
 .home-header {
   background-color: #2f7cf8;
-  padding: 32px 20px 20px;
+  padding: 30px 20px 20px;
   color: #ffffff;
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
 }
 
-.header-top-row {
+.header-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: 12px;
+}
+
+/* 인사 문구 */
+.header-greeting {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* 캐릭터 아이콘 */
+.header-character {
+  width: 70px;
+  height: auto;
 }
 
 .header-date {
@@ -85,10 +99,10 @@
 
 /* 멤버 카드 */
 .member-card {
-  margin-top: 12px;
+  margin-top: 22px;
   background-color: #ffffff;
-  border-radius: 18px;
-  padding: 14px 16px;
+  border-radius: 20px;
+  padding: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -97,47 +111,50 @@
 .member-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
-.member-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: #f3f4ff;
+.member-profile {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.member-info {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
 }
 
 .member-name {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
+  color: #333;
 }
 
-.member-desc {
-  font-size: 11px;
-  color: #7b8494;
+.member-sub {
+  font-size: 13px;
+  color: #777;
 }
 
 .member-right {
   text-align: right;
 }
 
-.member-label {
-  font-size: 11px;
-  color: #7b8494;
+.last-label {
+  font-size: 13px;
+  color: #777;
 }
 
-.member-date {
-  font-size: 12px;
+.last-date {
+  font-size: 15px;
   font-weight: 600;
+  color: #333;
 }
 
 /* 하단 내용 영역 */
 .home-content {
   flex: 1;
-  padding: 16px 16px 80px; /* 아래는 탭바 높이만큼 여백 */
+  padding: 40px 16px 80px; /* 아래는 탭바 높이만큼 여백 */
 }
 
 /* 섹션 공통 */
@@ -199,10 +216,10 @@
   min-width: 220px;
   background-color: #ffffff;
   border-radius: 18px;
-  padding: 12px;
+  padding: 15px;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 15px;
 }
 
 .recommend-icon {
