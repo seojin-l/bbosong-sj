@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import "./App.css";
-import HomeIcon from "./assets/icons/home.svg";
-import MapIcon from "./assets/icons/map.svg";
-import CameraIcon from "./assets/icons/camera.svg";
-import ChatIcon from "./assets/icons/chat.svg";
-import UserIcon from "./assets/icons/myPage.svg";
+import HomeIcon from "./assets/icons/home.png";
+import MapIcon from "./assets/icons/map.png";
+import CameraIcon from "./assets/icons/camera.png";
+import ChatIcon from "./assets/icons/chat.png";
+import MyPageIcon from "./assets/icons/myPage.png";
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
@@ -210,8 +210,12 @@ function BottomTabBar({ activeTab, onChange }) {
             <img
               src={tab.icon}
               alt={tab.id}
-              className={"tab-icon-img" + (tab.id === activeTab ? " active" : "")}
-            />
+              className={
+                "tab-icon-img" +
+                (tab.id === activeTab ? " active" : "") +
+                (tab.isCenter ? " center" : "")
+              }
+              />
           </div>
           <div className="tab-label">{tab.label}</div>
         </button>
