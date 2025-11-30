@@ -6,6 +6,8 @@ import CameraIcon from "./assets/icons/camera.png";
 import ChatIcon from "./assets/icons/chat.png";
 import MyPageIcon from "./assets/icons/myPage.png";
 import CharacterIcon from "./assets/icons/character.PNG";
+import SendIcon from "./assets/icons/send.png";
+import CameraSmallIcon from "./assets/icons/camera.png";
 
 function App() {
   const [activeTab, setActiveTab] = useState("home");
@@ -16,7 +18,7 @@ function App() {
         {activeTab === "home" && <HomeScreen />}
         {activeTab === "camera" && <CameraScreen />}
         {activeTab === "map" && <PlaceholderScreen title="지도 준비 중" />}
-        {activeTab === "chat" && <PlaceholderScreen title="챗봇 준비 중" />}
+        {activeTab === "chat" && <ChatScreen />}
         {activeTab === "mypage" && <PlaceholderScreen title="마이페이지 준비 중" />}
 
         <BottomTabBar activeTab={activeTab} onChange={setActiveTab} />
@@ -28,7 +30,7 @@ function App() {
 // ───────────────── 홈 화면 ─────────────────
 
 function HomeScreen() {
-  // 🔹 나중에 API 연동할 자리 (지금은 더미 데이터)
+  //  API 연동
   const user = { name: "홍길동" };
 
   const weatherInfo = {
@@ -163,6 +165,79 @@ function CameraScreen() {
       <p className="placeholder-text">
         카메라
       </p>
+    </div>
+  );
+}
+//----챗봇---
+function ChatScreen() {
+  const [userMessage, setUserMessage] = useState("");
+  const [messages, setMessages] = useState([
+    { from: "ai", type: "text", text: "홍길동님 안녕하세요! 무엇을 도와드릴까요? 😊" }
+  ]);
+
+  const sendMessage = () => {
+    if (!userMessage.trim()) return;
+
+    // 사용자 메시지 추가
+    setMessages((prev) => [...prev, { from: "user", type: "text", text: userMessage }]);
+
+    //const userMessage = input;
+    setUserMessage("");
+
+    // 테스트용 AI 응답
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        { from: "ai", type: "text", text: "ai의 답변 준비중" }
+      ]);
+    }, 600);
+  };
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+ 
+  return (
+    <div className="chat-screen">
+      <div className="chat-messages">
+        {messages.map((msg, idx) => (
+          <div
+            key={idx}
+            className={
+              "chat-bubble " + (msg.from === "user" ? "user-bubble" : "ai-bubble")
+            }
+          >
+            {/* 이미지 메시지도 처리 */
+            msg.type === "image" ? (
+              <img src={msg.url} className="chat-image" alt="" />
+            ) : (
+              msg.text
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 채팅 입력창 */}
+      <div className="chat-input-bar">
+        <button className="chat-camera-btn">
+          <img src={CameraSmallIcon} className="chat-camera-icon" alt="" />
+        </button>
+
+        <input
+          className="chat-input"
+          placeholder="메시지를 입력하세요..."
+          value={userMessage}
+          onChange={(e) => setUserMessage(e.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+
+        <button className="chat-send-btn" onClick={sendMessage}>
+          <img src={SendIcon} className="send-icon" alt="" />
+        </button>
+      </div>
+       
     </div>
   );
 }
